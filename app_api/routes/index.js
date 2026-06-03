@@ -7,12 +7,13 @@ const tripsController = require('../controllers/trips');
 router
     .route('/trips')
     .get(tripsController.tripsList) // GET method routes tripList
-    .post(tripsController.tripsAddTrip); // POST method Adds a trip
+    .post(tripsController.tripsAddTrip) // POST method Adds a trip
 
-// GET Method routes trimpsFindByCode - requires parameter
+// GET Method routes tripsFindByCode - requires parameter
 router
     .route('/trips/:tripCode')
     .get(tripsController.tripsFindByCode)
-    .put(tripsController.tripsUpdateTrip);
+    .put(tripsController.tripsUpdateTrip)
+    .delete(tripsController.tripsDeleteTrip); // DELETE method deletes a trip
 
 module.exports = router;

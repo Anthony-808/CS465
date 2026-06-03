@@ -96,6 +96,7 @@ const tripsUpdateTrip = async (req, res) => {
             }
         )
         .exec();
+        
     if (!q) { // Database returned no data
         return res
             .status(400)
@@ -110,9 +111,24 @@ const tripsUpdateTrip = async (req, res) => {
     // console.log(q);
 };
 
+const tripsDeleteTrip = async (req, res) => {
+    const q = await Model.deleteOne({ code: req.params.tripCode });
+
+    if (!q) {
+        return res
+            .status(400)
+            .json(err);
+    } else {
+        return res
+            .status(200)
+            .json(q);
+    }
+};
+
 module.exports = {
     tripsList,
     tripsFindByCode,
     tripsAddTrip,
-    tripsUpdateTrip
+    tripsUpdateTrip,
+    tripsDeleteTrip
 };
