@@ -6,7 +6,7 @@ import { Trip } from '../models/trip';
 import { TripData } from '../services/trip-data';
 
 import { Router } from '@angular/router';
-
+import { Authentication } from '../services/authentication';
 
 
 @Component({
@@ -24,7 +24,8 @@ export class TripListing implements OnInit {
   constructor(
     private tripData: TripData,
     private router: Router,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private authenticationService: Authentication
   ) {
     console.log('trip-listing constructor');
   }
@@ -32,23 +33,26 @@ export class TripListing implements OnInit {
   public addTrip(): void {
     this.router.navigate(['add-trip']);
   }
-  
+
+  public isLoggedIn() {
+    return this.authenticationService.isLoggedIn();
+  }
+
   private getStuff(): void {
     this.tripData.getTrips()
       .subscribe({
         next: (value: any) => {
           this.trips = [...value];
-          if(value.length > 0)
-          {
+          if (value.length > 0) {
             this.message = 'There are ' + value.length + ' tripsavailable.';
           }
-          else{
+          else {
             this.message = 'There were no trips retireved from thedatabase';
           }
           console.log(this.message);
           this.cdr.detectChanges();
-          },
-          error: (error: any) => {
+        },
+        error: (error: any) => {
           console.log('Error: ' + error);
         }
       })
